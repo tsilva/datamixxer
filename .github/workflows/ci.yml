@@ -23,14 +23,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: tsilva/.github/.github/actions/setup-python-uv@aa93a1f3e7d45cc53bdbe13d0c818c5f379c0306
         with:
-          python-version: ${{ matrix.python-version }}
-      - name: Set up uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
-        with:
-          cache: true
+          python-version: "${{ matrix.python-version }}"
+          working-directory: "${{ github.workspace }}"
+          enable-cache: "auto"
       - name: Install the locked dependency graph
         run: uv sync --config-file uv.toml --frozen --all-extras
       - name: Validate the portable lock
