@@ -28,16 +28,11 @@ jobs:
           python-version: "${{ matrix.python-version }}"
           working-directory: "${{ github.workspace }}"
           enable-cache: "auto"
-      - name: Install the locked dependency graph
-        run: uv sync --config-file uv.toml --frozen --all-extras
-      - name: Validate the portable lock
-        run: uv lock --config-file uv.toml --check
-      - name: Lint
-        run: uv run --frozen ruff check .
-      - name: Test security boundaries and application behavior
-        run: uv run --frozen pytest -q
-      - name: Audit the locked environment
-        run: uv run --frozen pip-audit
+      - name: Validate the locked Python project
+        uses: tsilva/.github/.github/actions/python-uv-checks@8d641bed8870649b574620247d080acac86c9208
+        with:
+          install-extras: 'true'
+          use-pip-audit: 'true'
       - name: Import and CLI smoke tests
         run: |
           uv run --frozen python -c "import aiohttp, datasets, datamixxer, huggingface_hub, idna"
