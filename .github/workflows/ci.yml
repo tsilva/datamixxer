@@ -29,7 +29,7 @@ jobs:
           working-directory: "${{ github.workspace }}"
           enable-cache: "auto"
       - name: Validate the locked Python project
-        uses: tsilva/.github/.github/actions/python-uv-checks@8d641bed8870649b574620247d080acac86c9208
+        uses: tsilva/.github/.github/actions/python-uv-checks@2317c4214dd7b572d669dd4bcdf747e919f5001d
         with:
           install-extras: 'true'
           use-pip-audit: 'true'
