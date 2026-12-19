@@ -6,6 +6,12 @@
   <!-- repo-tagline:end -->
 </p>
 
+<p align="center">
+  <a href="https://github.com/tsilva/datamixxer/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/tsilva/datamixxer/ci.yml?branch=main&amp;label=CI" alt="CI workflow status on main" /></a>
+  <a href="https://github.com/tsilva/datamixxer/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-%E2%89%A53.11-blue" alt="Python 3.11 or newer" /></a>
+  <a href="https://github.com/tsilva/datamixxer/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT license" /></a>
+</p>
+
 datamixxer builds balanced dataset mixes from Hugging Face sources. It
 streams rows, samples deterministically from each source, and deduplicates
 overlaps. Each build writes JSONL splits, a manifest, and a dataset card.
